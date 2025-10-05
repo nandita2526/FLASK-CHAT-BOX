@@ -1,0 +1,24 @@
+<h2>Chat with your friends</h2>
+<form method="get">
+  <label>Choose Friend:
+    <select name="friend_id">
+      {% for f in friends %}
+        <option value="{{ f[0] }}" {% if selected_friend==str(f[0]) %}selected{% endif %}>{{ f[1] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Open Chat</button>
+</form>
+
+{% if messages %}
+  <div>
+    {% for msg in messages %}
+      <p><b>{% if msg[0] == session["user_id"] %}You{% else %}Friend{% endif %}</b>: {{ msg[1] }} <i>({{ msg[2] }})</i></p>
+    {% endfor %}
+  </div>
+  <form action="/send_message" method="post">
+    <input type="hidden" name="receiver_id" value="{{ selected_friend }}">
+    <input type="text" name="message" required>
+    <button type="submit">Send</button>
+  </form>
+{% endif %}
